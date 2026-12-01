@@ -9,11 +9,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .ht-cursor-aura.is-visible{opacity:.85}
 .ht-cursor-aura.is-hover{width:58px;height:58px;border-color:rgba(213,255,53,.9);box-shadow:0 0 25px rgba(213,255,53,.22)}
 .ht-holo-card{position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0);border-color:rgba(230,199,124,.2)!important;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
-.ht-holo-card:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.09) 28%,rgba(230,199,124,.12) 34%,rgba(169,139,255,.09) 42%,transparent 58%);transform:translateX(-120%);transition:transform .85s ease,opacity .35s}
-.ht-holo-card:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--ht-card-x,50%) var(--ht-card-y,50%),rgba(230,199,124,.13),transparent 43%);opacity:0;transition:opacity .3s}
-.ht-holo-card:hover{border-color:rgba(230,199,124,.52)!important;box-shadow:0 18px 55px rgba(0,0,0,.24),0 0 28px rgba(169,139,255,.08)}
-.ht-holo-card:hover:before{opacity:1;transform:translateX(120%)}
-.ht-holo-card:hover:after{opacity:1}
+.ht-holo-card:hover{border-color:rgba(230,199,124,.52)!important;box-shadow:0 18px 55px rgba(0,0,0,.24),0 0 28px rgba(169,139,255,.08),inset 0 0 28px rgba(230,199,124,.035)}
 .portfolio-art,.service-art,.service-card,.price-card,.portfolio-card,.portfolio-project,.founder-vision-card,.contact-form-wrapper,.contact-bottom,.portfolio-cta,.portfolio-approach-grid article,.price-featured,.about-card,.process-card{border-color:rgba(230,199,124,.16)}
 .portfolio-art,.service-art,.service-card,.price-card,.portfolio-card,.portfolio-project,.founder-vision-card,.contact-form-wrapper,.contact-bottom,.portfolio-cta,.portfolio-approach-grid article,.price-featured,.about-card,.process-card{--ht-card-x:50%;--ht-card-y:50%}
 .primary-btn,.secondary-btn,.contact-whatsapp-btn{box-shadow:0 8px 28px rgba(176,132,54,.17),0 0 0 1px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.45)}
@@ -25,4 +21,4 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 ::selection{background:rgba(230,199,124,.8);color:#111}
 @media(hover:hover) and (pointer:fine){.ht-holo-card{will-change:transform}.ht-cursor-aura{display:block}}
 @media(hover:none),(pointer:coarse){.ht-cursor-aura{display:none}.ht-visual-canvas{opacity:.32}}
-@media(prefers-reduced-motion:reduce){.ht-visual-canvas,.ht-cursor-aura{display:none!important}.ht-holo-card,.ht-holo-card:before,.ht-holo-card:after{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){.ht-visual-canvas,.ht-cursor-aura{display:none!important}.ht-holo-card{transition:none!important;animation:none!important}}
