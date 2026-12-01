@@ -1,709 +1,78 @@
-
-/* =====================================================
-   HASHORATECH — CINEMATIC LUXURY DESIGN SYSTEM
-   Version 1.0
-   ===================================================== */
-
-:root {
-  --ht-black: #080807;
-  --ht-dark: #10100e;
-  --ht-panel: #171510;
-  --ht-gold: #d6b36a;
-  --ht-gold-light: #f5dfa5;
-  --ht-gold-deep: #9c7132;
-  --ht-cream: #f5efe3;
-  --ht-muted: #aaa397;
-  --ht-border: rgba(214,179,106,.22);
-  --ht-glow: rgba(214,179,106,.15);
-}
-
-/* GLOBAL */
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 100px;
-}
-
-body {
-  background: var(--ht-black) !important;
-  color: var(--ht-cream) !important;
-}
-
-::selection {
-  background: var(--ht-gold);
-  color: var(--ht-black);
-}
-
-body, button, a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-a {
-  transition: color .3s ease, background .3s ease;
-}
-
-img {
-  max-width: 100%;
-}
-
-/* CINEMATIC BACKGROUND */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9990;
-  pointer-events: none;
-  opacity: .12;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
-}
-
-/* HEADER */
-
-.site-header {
-  background: rgba(8,8,7,.82) !important;
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border-bottom: 1px solid var(--ht-border) !important;
-}
-
-.logo {
-  letter-spacing: -.06em;
-}
-
-.logo span,
-.site-nav a:hover,
-.site-nav a.active,
-.section-tag,
-.text-link {
-  color: var(--ht-gold) !important;
-}
-
-.site-nav a {
-  transition: color .3s ease, transform .3s ease;
-}
-
-.site-nav a:hover {
-  transform: translateY(-2px);
-}
-
-/* HERO */
-
-.home-hero,
-.about-hero,
-.services-hero,
-.portfolio-hero,
-.pricing-hero,
-.contact-hero,
-.founder-hero {
+/* HASHORATECH — BUTTON-ONLY PREMIUM UPGRADE
+   All non-button page styling remains controlled by the original site CSS. */
+:where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"]) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at 78% 30%,
-      rgba(214,179,106,.16),
-      transparent 38%
-    ),
-    radial-gradient(
-      ellipse at 15% 85%,
-      rgba(214,179,106,.09),
-      transparent 35%
-    ),
-    var(--ht-black) !important;
+  transform: translateZ(0);
+  transition: transform .28s cubic-bezier(.2,.8,.2,1),
+              box-shadow .28s ease,
+              border-color .28s ease,
+              background-color .28s ease,
+              filter .28s ease;
+  -webkit-tap-highlight-color: transparent;
 }
-
-.home-hero {
-  min-height: 90vh;
+:where(.primary-btn, .contact-whatsapp-btn, button[type="submit"]) {
+  background-image: linear-gradient(110deg,#f8e9bd 0%,#d6b36a 36%,#f9e6b0 62%,#bd9147 100%);
+  background-size: 200% 100%;
+  color: #17130b;
+  border: 1px solid rgba(255,239,199,.7);
+  box-shadow: 0 5px 18px rgba(176,132,54,.2), inset 0 1px 0 rgba(255,255,255,.55);
 }
-
-.home-hero::before {
+:where(.secondary-btn) {
+  border: 1px solid rgba(214,179,106,.68);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+:where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"])::after {
   content: "";
   position: absolute;
-  width: 540px;
-  height: 540px;
-  right: 3%;
-  top: 12%;
-  border: 1px solid rgba(214,179,106,.22);
-  border-radius: 50%;
-  box-shadow:
-    0 0 90px rgba(214,179,106,.08),
-    inset 0 0 90px rgba(214,179,106,.06);
-  animation: htOrbit 25s linear infinite;
-  z-index: -1;
-}
-
-.home-hero::after {
-  content: "";
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  right: 10%;
-  top: 23%;
-  border: 1px solid rgba(245,223,165,.3);
-  border-radius: 50%;
-  animation: htOrbit 16s linear infinite reverse;
-  z-index: -1;
-}
-
-@keyframes htOrbit {
-  to { transform: rotate(360deg); }
-}
-
-.hero-glow {
-  background:
-    radial-gradient(
-      circle,
-      rgba(214,179,106,.23),
-      transparent 70%
-    ) !important;
-  filter: blur(35px);
-  animation: htGlow 5s ease-in-out infinite alternate;
-}
-
-@keyframes htGlow {
-  from {
-    transform: scale(.8);
-    opacity: .4;
-  }
-  to {
-    transform: scale(1.3);
-    opacity: 1;
-  }
-}
-
-.hero-brand-logo {
-  filter: drop-shadow(
-    0 0 30px rgba(214,179,106,.32)
-  ) !important;
-  animation: htFloat 6s ease-in-out infinite;
-}
-
-@keyframes htFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-/* GOLD TYPOGRAPHY */
-
-h1 span,
-h2 span,
-.terms-hero h1 span,
-.terms-content h2 span {
-  background: linear-gradient(
-    100deg,
-    #fff0c0,
-    #c49a4a,
-    #f9e5af,
-    #a77b35,
-    #fff0c0
-  ) !important;
-  background-size: 300% 100% !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  animation: htGoldFlow 8s linear infinite;
-}
-
-@keyframes htGoldFlow {
-  to { background-position: 300% center; }
-}
-
-/* BUTTONS */
-
-.primary-btn,
-.contact-whatsapp-btn {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(
-    110deg,
-    #f5dfa5,
-    #c49a4a,
-    #f5dfa5
-  ) !important;
-  color: #100e09 !important;
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 50px !important;
-  font-weight: 800;
-  box-shadow: 0 5px 30px rgba(214,179,106,.18);
-  transition:
-    transform .4s cubic-bezier(.2,.8,.2,1),
-    box-shadow .4s ease;
-}
-
-.primary-btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent,
-    rgba(255,255,255,.55),
-    transparent
-  );
-  transform: translateX(-120%);
-  transition: transform .7s ease;
-  pointer-events: none;
-}
-
-.primary-btn:hover::before {
-  transform: translateX(120%);
-}
-
-.primary-btn:hover,
-.contact-whatsapp-btn:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 45px rgba(214,179,106,.38);
-}
-
-.secondary-btn {
-  border: 1px solid rgba(214,179,106,.5) !important;
-  border-radius: 50px !important;
-  transition: .35s ease;
-}
-
-.secondary-btn:hover {
-  background: rgba(214,179,106,.12) !important;
-  border-color: var(--ht-gold) !important;
-  transform: translateY(-4px);
-}
-
-/* CARDS */
-
-.home-service-card,
-.home-project-card,
-.service-card,
-.pricing-card,
-.about-value-card,
-.portfolio-approach-grid article,
-.services-process-grid article {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(
-    145deg,
-    #1a1711,
-    #0d0c0a
-  ) !important;
-  border: 1px solid var(--ht-border) !important;
-  border-radius: 22px !important;
-  transition:
-    transform .5s cubic-bezier(.2,.8,.2,1),
-    border-color .4s,
-    box-shadow .4s;
-}
-
-.home-service-card::before,
-.home-project-card::before,
-.service-card::before,
-.pricing-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    circle at var(--ht-mouse-x,50%) var(--ht-mouse-y,50%),
-    rgba(214,179,106,.19),
-    transparent 48%
-  );
-  transition: opacity .4s;
-}
-
-.home-service-card:hover::before,
-.home-project-card:hover::before,
-.service-card:hover::before,
-.pricing-card:hover::before {
-  opacity: 1;
-}
-
-.home-service-card:hover,
-.home-project-card:hover,
-.service-card:hover,
-.pricing-card:hover,
-.about-value-card:hover {
-  transform: translateY(-10px);
-  border-color: rgba(214,179,106,.65) !important;
-  box-shadow:
-    0 25px 70px rgba(0,0,0,.45),
-    0 0 35px rgba(214,179,106,.09);
-}
-
-.service-symbol,
-.card-arrow,
-.number-item h2,
-.pricing-number {
-  color: var(--ht-gold) !important;
-}
-
-/* SECTION EFFECTS */
-
-.home-intro,
-.home-services,
-.home-projects,
-.home-process,
-.about-founder,
-.about-mission,
-.services-process,
-.portfolio-intro {
-  position: relative;
-}
-
-.section-tag {
-  letter-spacing: .2em;
-  font-weight: 700;
-}
-
-.number-item {
-  border-color: var(--ht-border) !important;
-}
-
-.numbers-section {
-  border-color: var(--ht-border) !important;
-}
-
-.home-founder-image,
-.about-founder-photo img {
-  border: 1px solid rgba(214,179,106,.45);
-  box-shadow: 0 25px 80px rgba(214,179,106,.09);
-}
-
-/* CTA */
-
-.home-cta,
-.about-cta,
-.services-cta,
-.portfolio-cta,
-.pricing-cta,
-.contact-bottom,
-.founder-page-cta {
-  border: 1px solid rgba(214,179,106,.32) !important;
-  background:
-    radial-gradient(
-      circle at 50% 0%,
-      rgba(214,179,106,.2),
-      transparent 55%
-    ),
-    linear-gradient(145deg,#19150e,#090807) !important;
-  box-shadow: 0 25px 90px rgba(0,0,0,.4);
-}
-
-/* CONTACT */
-
-.contact-form-wrapper,
-.contact-info,
-.terms-content,
-.terms-section {
-  background-color: rgba(18,16,12,.88) !important;
-  border-color: var(--ht-border) !important;
-}
-
-input,
-select,
-textarea {
-  background: #100f0c !important;
-  color: var(--ht-cream) !important;
-  border-color: rgba(214,179,106,.28) !important;
-  border-radius: 12px !important;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--ht-gold) !important;
-  box-shadow: 0 0 0 3px rgba(214,179,106,.1);
-}
-
-/* TERMS PAGE */
-
-.terms-hero h1 span,
-.terms-content h2 span {
-  color: var(--ht-gold) !important;
-}
-
-/* FOOTER */
-
-.site-footer {
-  background: #070706 !important;
-  border-top: 1px solid var(--ht-border) !important;
-}
-
-.site-footer a:hover {
-  color: var(--ht-gold) !important;
-}
-
-/* CUSTOM CURSOR LIGHT */
-
-#ht-cursor-glow {
-  position: fixed;
-  width: 360px;
-  height: 360px;
-  border-radius: 50%;
-  pointer-events: none;
   z-index: 0;
-  background: radial-gradient(
-    circle,
-    rgba(214,179,106,.09),
-    transparent 70%
-  );
-  transform: translate(-50%,-50%);
-}
-
-/* PARTICLES */
-
-#ht-particles {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
+  top: -40%;
+  bottom: -40%;
+  left: -65%;
+  width: 38%;
   pointer-events: none;
-  opacity: .65;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.52),transparent);
+  transition: left .7s cubic-bezier(.2,.7,.2,1);
 }
-
-/* SCROLL PROGRESS */
-
-#ht-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 0;
-  z-index: 10001;
-  background: linear-gradient(
-    90deg,
-    #a77b35,
-    #fff0c0,
-    #d6b36a
-  );
-  box-shadow: 0 0 15px rgba(214,179,106,.7);
+:where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"]):hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 9px 26px rgba(176,132,54,.28), inset 0 1px 0 rgba(255,255,255,.6);
 }
-
-/* LAYER ORDER */
-
-.site-header,
-main,
-.site-footer {
-  position: relative;
-  z-index: 2;
+:where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"]):hover::after {
+  left: 130%;
 }
-
-/* LINKS AND DETAILS */
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--ht-gold);
-  outline-offset: 5px;
+:where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"]):active {
+  transform: translateY(1px) scale(.985);
 }
-
-details {
-  border-color: var(--ht-border) !important;
+:where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"]):focus-visible {
+  outline: 2px solid #f5dfa5;
+  outline-offset: 4px;
 }
-
-details summary {
-  cursor: pointer;
+.ht-button-ripple {
+  position: absolute;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(255,255,255,.58);
+  transform: translate(-50%,-50%) scale(0);
+  animation: htButtonRipple .58s ease-out forwards;
 }
-
-details[open] summary {
-  color: var(--ht-gold);
+@keyframes htButtonRipple {
+  to { transform: translate(-50%,-50%) scale(15); opacity: 0; }
 }
-
-/* MOBILE */
-
-@media(max-width: 800px) {
-  .home-hero {
-    min-height: 78vh;
-  }
-
-  .home-hero::before {
-    width: 290px;
-    height: 290px;
-    right: -110px;
-  }
-
-  .home-hero::after {
-    width: 190px;
-    height: 190px;
-    right: -40px;
-  }
-
-  #ht-cursor-glow {
-    display: none;
-  }
-
-  .primary-btn:hover,
-  .secondary-btn:hover {
+@media (hover:none), (pointer:coarse) {
+  :where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"]):hover {
     transform: none;
   }
 }
-
-/* REDUCED MOTION ACCESSIBILITY */
-
-@media(prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
+@media (prefers-reduced-motion:reduce) {
+  :where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"]) {
+    transition: none;
   }
-
-  #ht-particles,
-  #ht-cursor-glow {
-    display: none !important;
-  }
-}
-
-
-/* =====================================================
-   V2 — SIGNATURE INTERACTIVE BUTTONS
-   Magnetic pull • liquid light • animated foil • ripple
-   ===================================================== */
-.primary-btn,.secondary-btn,.contact-whatsapp-btn,
-button.primary-btn,button.secondary-btn{
-  --ht-mx:0px;--ht-my:0px;--ht-rx:0deg;--ht-ry:0deg;
-  position:relative!important;isolation:isolate;overflow:hidden;
-  transform:translate3d(var(--ht-mx),var(--ht-my),0) perspective(700px) rotateX(var(--ht-rx)) rotateY(var(--ht-ry));
-  transform-style:preserve-3d;will-change:transform,box-shadow;
-  transition:transform .42s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .35s,background .35s!important;
-  box-shadow:0 7px 0 rgba(83,57,19,.35),0 12px 32px rgba(214,179,106,.16),inset 0 1px 0 rgba(255,255,255,.48)!important;
-}
-.primary-btn,.contact-whatsapp-btn{
-  background:linear-gradient(115deg,#f8e9bd 0%,#d6b36a 30%,#f9e6b0 52%,#b8893c 76%,#f5dfa5 100%)!important;
-  background-size:220% 100%!important;
-}
-.secondary-btn{
-  background:linear-gradient(135deg,rgba(214,179,106,.11),rgba(255,255,255,.025))!important;
-  border:1px solid rgba(226,193,125,.58)!important;color:#f5e7c5!important;
-}
-.primary-btn::before,.secondary-btn::before,.contact-whatsapp-btn::before{
-  content:"";position:absolute;inset:-2px;z-index:-1;pointer-events:none;
-  background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.62) 48%,rgba(255,244,211,.16) 54%,transparent 72%);
-  transform:translateX(-130%) skewX(-18deg);transition:transform .85s cubic-bezier(.2,.7,.2,1);
-}
-.primary-btn::after,.secondary-btn::after,.contact-whatsapp-btn::after{
-  content:"";position:absolute;inset:1px;border-radius:inherit;z-index:-2;pointer-events:none;
-  background:conic-gradient(from var(--ht-angle,0deg),transparent 0 58%,rgba(255,239,190,.9) 68%,rgba(191,139,55,.9) 74%,transparent 84% 100%);
-  opacity:0;transition:opacity .3s;
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;padding:1px;
-}
-.primary-btn:hover,.secondary-btn:hover,.contact-whatsapp-btn:hover{
-  transform:translate3d(var(--ht-mx),calc(var(--ht-my) - 3px),0) perspective(700px) rotateX(var(--ht-rx)) rotateY(var(--ht-ry)) scale(1.035)!important;
-  box-shadow:0 3px 0 rgba(83,57,19,.28),0 18px 48px rgba(214,179,106,.32),0 0 24px rgba(214,179,106,.17),inset 0 1px 0 rgba(255,255,255,.55)!important;
-}
-.primary-btn:hover::before,.secondary-btn:hover::before,.contact-whatsapp-btn:hover::before{transform:translateX(130%) skewX(-18deg)}
-.primary-btn:hover::after,.secondary-btn:hover::after,.contact-whatsapp-btn:hover::after{opacity:1;animation:htButtonBorder 2.8s linear infinite}
-.primary-btn:active,.secondary-btn:active,.contact-whatsapp-btn:active{
-  transform:translate3d(0,2px,0) scale(.975)!important;
-  box-shadow:0 1px 0 rgba(83,57,19,.3),0 5px 16px rgba(214,179,106,.2)!important;
-}
-.ht-btn-liquid{
-  position:absolute;z-index:-1;pointer-events:none;width:190px;height:190px;border-radius:50%;
-  left:var(--ht-lx,50%);top:var(--ht-ly,50%);transform:translate(-50%,-50%) scale(0);
-  background:radial-gradient(circle,rgba(255,255,255,.52),rgba(255,239,190,.18) 36%,transparent 70%);
-  transition:transform .65s cubic-bezier(.2,.8,.2,1);mix-blend-mode:soft-light;
-}
-.primary-btn:hover .ht-btn-liquid,.secondary-btn:hover .ht-btn-liquid,.contact-whatsapp-btn:hover .ht-btn-liquid{transform:translate(-50%,-50%) scale(1.6)}
-.ht-btn-ripple{
-  position:absolute;z-index:5;pointer-events:none;border-radius:50%;width:12px;height:12px;
-  left:var(--ht-ripple-x);top:var(--ht-ripple-y);background:rgba(255,255,255,.62);
-  transform:translate(-50%,-50%) scale(0);animation:htRipple .65s ease-out forwards;
-}
-@keyframes htRipple{to{transform:translate(-50%,-50%) scale(18);opacity:0}}
-@keyframes htButtonBorder{to{--ht-angle:360deg}}
-@property --ht-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
-.primary-btn .ht-btn-arrow,.secondary-btn .ht-btn-arrow{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1);margin-left:.18em}
-.primary-btn:hover .ht-btn-arrow,.secondary-btn:hover .ht-btn-arrow{transform:translate(4px,-3px)}
-@media(hover:none),(pointer:coarse){
- .primary-btn,.secondary-btn,.contact-whatsapp-btn{transform:none!important}
- .primary-btn:active,.secondary-btn:active,.contact-whatsapp-btn:active{transform:scale(.97)!important}
-}
-@media(prefers-reduced-motion:reduce){
- .primary-btn,.secondary-btn,.contact-whatsapp-btn{will-change:auto;transform:none!important}
- .ht-btn-liquid,.ht-btn-ripple{display:none!important}
-}
-
-
-/* =====================================================
-   V3 — BUTTON MOTION SUITE
-   Idle aura • glass lens • orbit spark • edge glint
-   spring press • focus halo • premium depth
-   ===================================================== */
-.primary-btn,.secondary-btn,.contact-whatsapp-btn,button[type="submit"]{
-  --ht-press:1;--ht-shine-x:-150%;--ht-glow:0;
-  isolation:isolate;
-  animation:htButtonBreathe 4.8s ease-in-out infinite;
-  backface-visibility:hidden;
-}
-.primary-btn::marker,.secondary-btn::marker{display:none}
-.primary-btn .ht-btn-liquid,.secondary-btn .ht-btn-liquid,.contact-whatsapp-btn .ht-btn-liquid,
-button[type="submit"] .ht-btn-liquid{z-index:0;opacity:.9}
-.primary-btn:hover,.secondary-btn:hover,.contact-whatsapp-btn:hover,button[type="submit"]:hover{
-  animation:none;
-  filter:brightness(1.08) saturate(1.12);
-}
-.primary-btn:focus-visible,.secondary-btn:focus-visible,.contact-whatsapp-btn:focus-visible,button[type="submit"]:focus-visible{
-  outline:none!important;
-  box-shadow:0 0 0 2px #080807,0 0 0 4px #f5dfa5,0 0 0 9px rgba(214,179,106,.22),0 15px 45px rgba(214,179,106,.25)!important;
-}
-.ht-btn-glass,.ht-btn-edge,.ht-btn-spark{
-  position:absolute;pointer-events:none;display:block;aria-hidden:true;
-}
-.ht-btn-glass{
-  inset:1px;border-radius:inherit;z-index:1;overflow:hidden;opacity:.7;
-  background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 38%,rgba(70,45,10,.08));
-  mix-blend-mode:soft-light;
-}
-.ht-btn-glass::after{
-  content:"";position:absolute;top:-60%;bottom:-60%;left:var(--ht-shine-x);
-  width:35%;transform:skewX(-22deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
-}
-.primary-btn:hover .ht-btn-glass::after,.secondary-btn:hover .ht-btn-glass::after,
-.contact-whatsapp-btn:hover .ht-btn-glass::after,button[type="submit"]:hover .ht-btn-glass::after{
-  animation:htGlassSweep 1.05s cubic-bezier(.2,.7,.2,1) forwards;
-}
-.ht-btn-edge{
-  inset:-1px;border-radius:inherit;z-index:2;opacity:0;
-  background:linear-gradient(120deg,transparent 8%,rgba(255,245,210,.9) 48%,transparent 72%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;padding:1px;
-}
-.primary-btn:hover .ht-btn-edge,.secondary-btn:hover .ht-btn-edge,
-.contact-whatsapp-btn:hover .ht-btn-edge,button[type="submit"]:hover .ht-btn-edge{
-  opacity:1;animation:htEdgeRun 2.2s linear infinite;
-}
-.ht-btn-spark{
-  width:5px;height:5px;border-radius:50%;z-index:4;right:14px;top:10px;
-  background:#fff5d8;box-shadow:0 0 7px 2px rgba(255,239,190,.85);
-  opacity:0;transform:scale(.2);
-}
-.primary-btn:hover .ht-btn-spark,.secondary-btn:hover .ht-btn-spark,
-.contact-whatsapp-btn:hover .ht-btn-spark,button[type="submit"]:hover .ht-btn-spark{
-  opacity:1;animation:htSparkPulse 1.3s ease-in-out infinite;
-}
-.primary-btn .ht-btn-liquid,.secondary-btn .ht-btn-liquid,.contact-whatsapp-btn .ht-btn-liquid,
-button[type="submit"] .ht-btn-liquid{z-index:0}
-.primary-btn > *, .secondary-btn > *, .contact-whatsapp-btn > *,button[type="submit"] > *{
-  position:relative;
-}
-.primary-btn .ht-btn-liquid,.secondary-btn .ht-btn-liquid,.contact-whatsapp-btn .ht-btn-liquid,
-button[type="submit"] .ht-btn-liquid{position:absolute}
-@keyframes htButtonBreathe{
-  0%,100%{box-shadow:0 7px 0 rgba(83,57,19,.28),0 9px 26px rgba(214,179,106,.13),inset 0 1px 0 rgba(255,255,255,.42)}
-  50%{box-shadow:0 7px 0 rgba(83,57,19,.28),0 13px 35px rgba(214,179,106,.23),inset 0 1px 0 rgba(255,255,255,.55)}
-}
-@keyframes htGlassSweep{from{left:-45%}to{left:125%}}
-@keyframes htEdgeRun{0%{filter:brightness(.8);transform:rotate(0deg)}50%{filter:brightness(1.35)}100%{filter:brightness(.8);transform:rotate(360deg)}}
-@keyframes htSparkPulse{0%,100%{transform:scale(.65);opacity:.45}50%{transform:scale(1.35);opacity:1}}
-.primary-btn:active .ht-btn-spark,.secondary-btn:active .ht-btn-spark{transform:scale(1.8)}
-@media(hover:none),(pointer:coarse){
- .primary-btn,.secondary-btn,.contact-whatsapp-btn,button[type="submit"]{animation:none}
- .ht-btn-glass,.ht-btn-edge,.ht-btn-spark{display:none}
-}
-@media(prefers-reduced-motion:reduce){
- .primary-btn,.secondary-btn,.contact-whatsapp-btn,button[type="submit"]{animation:none!important}
- .ht-btn-glass,.ht-btn-edge,.ht-btn-spark{display:none!important}
+  .ht-button-ripple { display:none; }
 }
