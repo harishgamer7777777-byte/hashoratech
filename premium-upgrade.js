@@ -271,6 +271,61 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* -------------------------------------
+     6. SIGNATURE BUTTON INTERACTIONS
+     Safe additive effects; original click actions stay intact.
+  ------------------------------------- */
+  const signatureButtons = document.querySelectorAll(
+    ".primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type='submit']"
+  );
+
+  signatureButtons.forEach(button => {
+    if (button.dataset.htEnhanced === "true") return;
+    button.dataset.htEnhanced = "true";
+
+    const liquid = document.createElement("span");
+    liquid.className = "ht-btn-liquid";
+    liquid.setAttribute("aria-hidden", "true");
+    button.appendChild(liquid);
+
+    if (!reduceMotion && finePointer) {
+      button.addEventListener("pointermove", event => {
+        const rect = button.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        const nx = x / rect.width - .5;
+        const ny = y / rect.height - .5;
+        button.style.setProperty("--ht-lx", x + "px");
+        button.style.setProperty("--ht-ly", y + "px");
+        button.style.setProperty("--ht-mx", (nx * 5) + "px");
+        button.style.setProperty("--ht-my", (ny * 4) + "px");
+        button.style.setProperty("--ht-rx", (-ny * 4) + "deg");
+        button.style.setProperty("--ht-ry", (nx * 5) + "deg");
+      });
+      button.addEventListener("pointerleave", () => {
+        button.style.setProperty("--ht-mx", "0px");
+        button.style.setProperty("--ht-my", "0px");
+        button.style.setProperty("--ht-rx", "0deg");
+        button.style.setProperty("--ht-ry", "0deg");
+        button.style.setProperty("--ht-lx", "50%");
+        button.style.setProperty("--ht-ly", "50%");
+      });
+    }
+
+    button.addEventListener("click", event => {
+      if (reduceMotion) return;
+      const rect = button.getBoundingClientRect();
+      const ripple = document.createElement("span");
+      ripple.className = "ht-btn-ripple";
+      ripple.setAttribute("aria-hidden", "true");
+      ripple.style.setProperty("--ht-ripple-x", (event.clientX ? event.clientX - rect.left : rect.width / 2) + "px");
+      ripple.style.setProperty("--ht-ripple-y", (event.clientY ? event.clientY - rect.top : rect.height / 2) + "px");
+      button.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+    });
+  });
+
+
+  /* -------------------------------------
      6. GSAP CINEMATIC HERO ANIMATION
   ------------------------------------- */
 
