@@ -1,0 +1,1 @@
+const {json,method,sameOrigin}=require("../_lib/http");const {clearSession}=require("../_lib/admin-auth");module.exports=(req,res)=>{if(!method(req,res,["POST"]))return;if(!sameOrigin(req))return json(res,403,{error:"Invalid origin"});clearSession(res);return json(res,200,{ok:true});};

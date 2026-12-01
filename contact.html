@@ -60,6 +60,7 @@
   <link rel="stylesheet" href="premium-visuals.css">
   <link rel="stylesheet" href="site-experience.css">
 <link rel="stylesheet" href="launch-experience.css">
+<link rel="stylesheet" href="/assistant.css">
 </head>
 
 <body>
@@ -257,33 +258,31 @@
 <script src="script.js"></script>
 
 <script>
-  const contactForm = document.getElementById("contactForm");
-
-  contactForm.addEventListener("submit", function(event) {
+  const contactForm=document.getElementById("contactForm");
+  contactForm.addEventListener("submit",async function(event){
     event.preventDefault();
-
-    const name = document.getElementById("customerName").value.trim();
-    const email = document.getElementById("customerEmail").value.trim();
-    const service = document.getElementById("customerService").value;
-    const budget = document.getElementById("customerBudget").value || "Not specified";
-    const message = document.getElementById("customerMessage").value.trim();
-
-    const subject = encodeURIComponent("New Project Enquiry - HASHORATECH");
-
-    const body = encodeURIComponent(
-      "Hello HASHORATECH,\n\n" +
-      "I would like to discuss a project.\n\n" +
-      "Name: " + name + "\n" +
-      "Email: " + email + "\n" +
-      "Service: " + service + "\n" +
-      "Budget: " + budget + "\n\n" +
-      "Project details:\n" + message + "\n\n" +
-      "Thank you."
-    );
-
-    window.location.href =
-      "mailto:harishgamer7777777@gmail.com?subject=" +
-      subject + "&body=" + body;
+    const payload={
+      name:document.getElementById("customerName").value.trim(),
+      email:document.getElementById("customerEmail").value.trim(),
+      service:document.getElementById("customerService").value,
+      budget:document.getElementById("customerBudget").value||"Not specified",
+      message:document.getElementById("customerMessage").value.trim()
+    };
+    const button=contactForm.querySelector('button[type="submit"]');
+    const note=contactForm.querySelector(".contact-form-note");
+    button.disabled=true;button.textContent="Sending…";
+    try{
+      const response=await fetch("/api/admin/enquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error||"Could not save enquiry");
+      note.textContent="Thank you! Your enquiry has been received. HASHORATECH will contact you soon.";
+      contactForm.reset();
+    }catch(error){
+      const subject=encodeURIComponent("New Project Enquiry - HASHORATECH");
+      const body=encodeURIComponent("Name: "+payload.name+"\nEmail: "+payload.email+"\nService: "+payload.service+"\nBudget: "+payload.budget+"\n\nProject details:\n"+payload.message);
+      note.textContent="Online inbox is temporarily unavailable. Your email app will open so you can send the enquiry directly.";
+      window.location.href="mailto:harishgamer7777777@gmail.com?subject="+subject+"&body="+body;
+    }finally{button.disabled=false;button.textContent="Send enquiry ↗";}
   });
 </script>
 
@@ -294,5 +293,6 @@
 <script src="premium-visuals.js" defer></script>
 <script src="site-experience.js" defer></script>
 <script src="launch-experience.js" defer></script>
+<script src="/assistant.js" defer></script>
 </body>
 </html>
