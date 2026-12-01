@@ -1,5 +1,4 @@
-
 User-agent: *
 Allow: /
 
-Sitemap: https://hashoratech.com/sitemap.xml
+Sitemap: https://www.hashoratech.com/sitemap.xml
