@@ -624,3 +624,86 @@ button.primary-btn,button.secondary-btn{
  .primary-btn,.secondary-btn,.contact-whatsapp-btn{will-change:auto;transform:none!important}
  .ht-btn-liquid,.ht-btn-ripple{display:none!important}
 }
+
+
+/* =====================================================
+   V3 — BUTTON MOTION SUITE
+   Idle aura • glass lens • orbit spark • edge glint
+   spring press • focus halo • premium depth
+   ===================================================== */
+.primary-btn,.secondary-btn,.contact-whatsapp-btn,button[type="submit"]{
+  --ht-press:1;--ht-shine-x:-150%;--ht-glow:0;
+  isolation:isolate;
+  animation:htButtonBreathe 4.8s ease-in-out infinite;
+  backface-visibility:hidden;
+}
+.primary-btn::marker,.secondary-btn::marker{display:none}
+.primary-btn .ht-btn-liquid,.secondary-btn .ht-btn-liquid,.contact-whatsapp-btn .ht-btn-liquid,
+button[type="submit"] .ht-btn-liquid{z-index:0;opacity:.9}
+.primary-btn:hover,.secondary-btn:hover,.contact-whatsapp-btn:hover,button[type="submit"]:hover{
+  animation:none;
+  filter:brightness(1.08) saturate(1.12);
+}
+.primary-btn:focus-visible,.secondary-btn:focus-visible,.contact-whatsapp-btn:focus-visible,button[type="submit"]:focus-visible{
+  outline:none!important;
+  box-shadow:0 0 0 2px #080807,0 0 0 4px #f5dfa5,0 0 0 9px rgba(214,179,106,.22),0 15px 45px rgba(214,179,106,.25)!important;
+}
+.ht-btn-glass,.ht-btn-edge,.ht-btn-spark{
+  position:absolute;pointer-events:none;display:block;aria-hidden:true;
+}
+.ht-btn-glass{
+  inset:1px;border-radius:inherit;z-index:1;overflow:hidden;opacity:.7;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 38%,rgba(70,45,10,.08));
+  mix-blend-mode:soft-light;
+}
+.ht-btn-glass::after{
+  content:"";position:absolute;top:-60%;bottom:-60%;left:var(--ht-shine-x);
+  width:35%;transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+}
+.primary-btn:hover .ht-btn-glass::after,.secondary-btn:hover .ht-btn-glass::after,
+.contact-whatsapp-btn:hover .ht-btn-glass::after,button[type="submit"]:hover .ht-btn-glass::after{
+  animation:htGlassSweep 1.05s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.ht-btn-edge{
+  inset:-1px;border-radius:inherit;z-index:2;opacity:0;
+  background:linear-gradient(120deg,transparent 8%,rgba(255,245,210,.9) 48%,transparent 72%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;padding:1px;
+}
+.primary-btn:hover .ht-btn-edge,.secondary-btn:hover .ht-btn-edge,
+.contact-whatsapp-btn:hover .ht-btn-edge,button[type="submit"]:hover .ht-btn-edge{
+  opacity:1;animation:htEdgeRun 2.2s linear infinite;
+}
+.ht-btn-spark{
+  width:5px;height:5px;border-radius:50%;z-index:4;right:14px;top:10px;
+  background:#fff5d8;box-shadow:0 0 7px 2px rgba(255,239,190,.85);
+  opacity:0;transform:scale(.2);
+}
+.primary-btn:hover .ht-btn-spark,.secondary-btn:hover .ht-btn-spark,
+.contact-whatsapp-btn:hover .ht-btn-spark,button[type="submit"]:hover .ht-btn-spark{
+  opacity:1;animation:htSparkPulse 1.3s ease-in-out infinite;
+}
+.primary-btn .ht-btn-liquid,.secondary-btn .ht-btn-liquid,.contact-whatsapp-btn .ht-btn-liquid,
+button[type="submit"] .ht-btn-liquid{z-index:0}
+.primary-btn > *, .secondary-btn > *, .contact-whatsapp-btn > *,button[type="submit"] > *{
+  position:relative;
+}
+.primary-btn .ht-btn-liquid,.secondary-btn .ht-btn-liquid,.contact-whatsapp-btn .ht-btn-liquid,
+button[type="submit"] .ht-btn-liquid{position:absolute}
+@keyframes htButtonBreathe{
+  0%,100%{box-shadow:0 7px 0 rgba(83,57,19,.28),0 9px 26px rgba(214,179,106,.13),inset 0 1px 0 rgba(255,255,255,.42)}
+  50%{box-shadow:0 7px 0 rgba(83,57,19,.28),0 13px 35px rgba(214,179,106,.23),inset 0 1px 0 rgba(255,255,255,.55)}
+}
+@keyframes htGlassSweep{from{left:-45%}to{left:125%}}
+@keyframes htEdgeRun{0%{filter:brightness(.8);transform:rotate(0deg)}50%{filter:brightness(1.35)}100%{filter:brightness(.8);transform:rotate(360deg)}}
+@keyframes htSparkPulse{0%,100%{transform:scale(.65);opacity:.45}50%{transform:scale(1.35);opacity:1}}
+.primary-btn:active .ht-btn-spark,.secondary-btn:active .ht-btn-spark{transform:scale(1.8)}
+@media(hover:none),(pointer:coarse){
+ .primary-btn,.secondary-btn,.contact-whatsapp-btn,button[type="submit"]{animation:none}
+ .ht-btn-glass,.ht-btn-edge,.ht-btn-spark{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .primary-btn,.secondary-btn,.contact-whatsapp-btn,button[type="submit"]{animation:none!important}
+ .ht-btn-glass,.ht-btn-edge,.ht-btn-spark{display:none!important}
+}
