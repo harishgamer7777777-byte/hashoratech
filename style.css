@@ -4027,3 +4027,34 @@ body:not(.hx-site) input,body:not(.hx-site) select,body:not(.hx-site) textarea{b
 .contact-bottom p{color:var(--muted);margin-bottom:28px}
 @media(max-width:850px){.contact-main{grid-template-columns:1fr;gap:35px}.portfolio-gallery{gap:35px 18px}}
 @media(max-width:680px){.portfolio-hero{min-height:520px;padding:90px 7% 75px}.portfolio-gallery{grid-template-columns:1fr;padding:25px 6% 75px;gap:38px}.portfolio-art{height:340px}.portfolio-art-title{font-size:clamp(3.4rem,13vw,5rem)}.portfolio-intro{padding:75px 7% 35px}.portfolio-approach{padding:75px 7%}.portfolio-approach-grid{grid-template-columns:1fr}.portfolio-cta,.contact-bottom{margin:20px 5% 75px;padding:65px 7%}.contact-hero{padding:95px 7% 45px}.contact-main{padding:35px 6% 75px;gap:28px}.contact-form-wrapper{padding:22px 18px}#contactForm{grid-template-columns:1fr;gap:8px}#contactForm label,#contactForm input,#contactForm select,#contactForm textarea,#contactForm button,.contact-form-note{grid-column:1!important}.contact-detail-item{gap:12px}.contact-detail-item a{font-size:.9rem}}
+
+
+/* =========================================================
+   SITE-WIDE FINISH — accessibility, keyboard focus & motion
+   Additive layer: preserves existing page layouts and themes.
+========================================================= */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline: 2px solid var(--ht-gold, #e6c77c);
+  outline-offset: 4px;
+}
+#menuToggle {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#siteNav a {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (forced-colors: active) {
+  :where(a,button,input,select,textarea,[tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
