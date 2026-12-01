@@ -244,26 +244,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     buttons.forEach(button => {
 
-      button.addEventListener("mousemove", event => {
-
+      button.addEventListener("pointermove", event => {
         const rect = button.getBoundingClientRect();
-
-        const dx =
-          event.clientX -
-          rect.left -
-          rect.width / 2;
-
-        const dy =
-          event.clientY -
-          rect.top -
-          rect.height / 2;
-
-        button.style.transform =
-          `translate(${dx * .10}px,${dy * .10}px)`;
+        const dx = event.clientX - rect.left - rect.width / 2;
+        const dy = event.clientY - rect.top - rect.height / 2;
+        button.style.setProperty("--ht-mx", (dx * .10) + "px");
+        button.style.setProperty("--ht-my", (dy * .10) + "px");
       });
 
-      button.addEventListener("mouseleave", () => {
-        button.style.transform = "";
+      button.addEventListener("pointerleave", () => {
+        button.style.setProperty("--ht-mx", "0px");
+        button.style.setProperty("--ht-my", "0px");
       });
 
     });
@@ -286,6 +277,13 @@ document.addEventListener("DOMContentLoaded", () => {
     liquid.className = "ht-btn-liquid";
     liquid.setAttribute("aria-hidden", "true");
     button.appendChild(liquid);
+
+    ["ht-btn-glass","ht-btn-edge","ht-btn-spark"].forEach(className => {
+      const layer = document.createElement("span");
+      layer.className = className;
+      layer.setAttribute("aria-hidden", "true");
+      button.appendChild(layer);
+    });
 
     if (!reduceMotion && finePointer) {
       button.addEventListener("pointermove", event => {
