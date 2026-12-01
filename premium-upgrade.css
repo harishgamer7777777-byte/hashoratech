@@ -1,0 +1,556 @@
+
+/* =====================================================
+   HASHORATECH — CINEMATIC LUXURY DESIGN SYSTEM
+   Version 1.0
+   ===================================================== */
+
+:root {
+  --ht-black: #080807;
+  --ht-dark: #10100e;
+  --ht-panel: #171510;
+  --ht-gold: #d6b36a;
+  --ht-gold-light: #f5dfa5;
+  --ht-gold-deep: #9c7132;
+  --ht-cream: #f5efe3;
+  --ht-muted: #aaa397;
+  --ht-border: rgba(214,179,106,.22);
+  --ht-glow: rgba(214,179,106,.15);
+}
+
+/* GLOBAL */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--ht-black) !important;
+  color: var(--ht-cream) !important;
+}
+
+::selection {
+  background: var(--ht-gold);
+  color: var(--ht-black);
+}
+
+body, button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  transition: color .3s ease, background .3s ease;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* CINEMATIC BACKGROUND */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+}
+
+/* HEADER */
+
+.site-header {
+  background: rgba(8,8,7,.82) !important;
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border-bottom: 1px solid var(--ht-border) !important;
+}
+
+.logo {
+  letter-spacing: -.06em;
+}
+
+.logo span,
+.site-nav a:hover,
+.site-nav a.active,
+.section-tag,
+.text-link {
+  color: var(--ht-gold) !important;
+}
+
+.site-nav a {
+  transition: color .3s ease, transform .3s ease;
+}
+
+.site-nav a:hover {
+  transform: translateY(-2px);
+}
+
+/* HERO */
+
+.home-hero,
+.about-hero,
+.services-hero,
+.portfolio-hero,
+.pricing-hero,
+.contact-hero,
+.founder-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 78% 30%,
+      rgba(214,179,106,.16),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 15% 85%,
+      rgba(214,179,106,.09),
+      transparent 35%
+    ),
+    var(--ht-black) !important;
+}
+
+.home-hero {
+  min-height: 90vh;
+}
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  width: 540px;
+  height: 540px;
+  right: 3%;
+  top: 12%;
+  border: 1px solid rgba(214,179,106,.22);
+  border-radius: 50%;
+  box-shadow:
+    0 0 90px rgba(214,179,106,.08),
+    inset 0 0 90px rgba(214,179,106,.06);
+  animation: htOrbit 25s linear infinite;
+  z-index: -1;
+}
+
+.home-hero::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  right: 10%;
+  top: 23%;
+  border: 1px solid rgba(245,223,165,.3);
+  border-radius: 50%;
+  animation: htOrbit 16s linear infinite reverse;
+  z-index: -1;
+}
+
+@keyframes htOrbit {
+  to { transform: rotate(360deg); }
+}
+
+.hero-glow {
+  background:
+    radial-gradient(
+      circle,
+      rgba(214,179,106,.23),
+      transparent 70%
+    ) !important;
+  filter: blur(35px);
+  animation: htGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes htGlow {
+  from {
+    transform: scale(.8);
+    opacity: .4;
+  }
+  to {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+.hero-brand-logo {
+  filter: drop-shadow(
+    0 0 30px rgba(214,179,106,.32)
+  ) !important;
+  animation: htFloat 6s ease-in-out infinite;
+}
+
+@keyframes htFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* GOLD TYPOGRAPHY */
+
+h1 span,
+h2 span,
+.terms-hero h1 span,
+.terms-content h2 span {
+  background: linear-gradient(
+    100deg,
+    #fff0c0,
+    #c49a4a,
+    #f9e5af,
+    #a77b35,
+    #fff0c0
+  ) !important;
+  background-size: 300% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: htGoldFlow 8s linear infinite;
+}
+
+@keyframes htGoldFlow {
+  to { background-position: 300% center; }
+}
+
+/* BUTTONS */
+
+.primary-btn,
+.contact-whatsapp-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    110deg,
+    #f5dfa5,
+    #c49a4a,
+    #f5dfa5
+  ) !important;
+  color: #100e09 !important;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50px !important;
+  font-weight: 800;
+  box-shadow: 0 5px 30px rgba(214,179,106,.18);
+  transition:
+    transform .4s cubic-bezier(.2,.8,.2,1),
+    box-shadow .4s ease;
+}
+
+.primary-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,255,255,.55),
+    transparent
+  );
+  transform: translateX(-120%);
+  transition: transform .7s ease;
+  pointer-events: none;
+}
+
+.primary-btn:hover::before {
+  transform: translateX(120%);
+}
+
+.primary-btn:hover,
+.contact-whatsapp-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 45px rgba(214,179,106,.38);
+}
+
+.secondary-btn {
+  border: 1px solid rgba(214,179,106,.5) !important;
+  border-radius: 50px !important;
+  transition: .35s ease;
+}
+
+.secondary-btn:hover {
+  background: rgba(214,179,106,.12) !important;
+  border-color: var(--ht-gold) !important;
+  transform: translateY(-4px);
+}
+
+/* CARDS */
+
+.home-service-card,
+.home-project-card,
+.service-card,
+.pricing-card,
+.about-value-card,
+.portfolio-approach-grid article,
+.services-process-grid article {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    #1a1711,
+    #0d0c0a
+  ) !important;
+  border: 1px solid var(--ht-border) !important;
+  border-radius: 22px !important;
+  transition:
+    transform .5s cubic-bezier(.2,.8,.2,1),
+    border-color .4s,
+    box-shadow .4s;
+}
+
+.home-service-card::before,
+.home-project-card::before,
+.service-card::before,
+.pricing-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--ht-mouse-x,50%) var(--ht-mouse-y,50%),
+    rgba(214,179,106,.19),
+    transparent 48%
+  );
+  transition: opacity .4s;
+}
+
+.home-service-card:hover::before,
+.home-project-card:hover::before,
+.service-card:hover::before,
+.pricing-card:hover::before {
+  opacity: 1;
+}
+
+.home-service-card:hover,
+.home-project-card:hover,
+.service-card:hover,
+.pricing-card:hover,
+.about-value-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(214,179,106,.65) !important;
+  box-shadow:
+    0 25px 70px rgba(0,0,0,.45),
+    0 0 35px rgba(214,179,106,.09);
+}
+
+.service-symbol,
+.card-arrow,
+.number-item h2,
+.pricing-number {
+  color: var(--ht-gold) !important;
+}
+
+/* SECTION EFFECTS */
+
+.home-intro,
+.home-services,
+.home-projects,
+.home-process,
+.about-founder,
+.about-mission,
+.services-process,
+.portfolio-intro {
+  position: relative;
+}
+
+.section-tag {
+  letter-spacing: .2em;
+  font-weight: 700;
+}
+
+.number-item {
+  border-color: var(--ht-border) !important;
+}
+
+.numbers-section {
+  border-color: var(--ht-border) !important;
+}
+
+.home-founder-image,
+.about-founder-photo img {
+  border: 1px solid rgba(214,179,106,.45);
+  box-shadow: 0 25px 80px rgba(214,179,106,.09);
+}
+
+/* CTA */
+
+.home-cta,
+.about-cta,
+.services-cta,
+.portfolio-cta,
+.pricing-cta,
+.contact-bottom,
+.founder-page-cta {
+  border: 1px solid rgba(214,179,106,.32) !important;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(214,179,106,.2),
+      transparent 55%
+    ),
+    linear-gradient(145deg,#19150e,#090807) !important;
+  box-shadow: 0 25px 90px rgba(0,0,0,.4);
+}
+
+/* CONTACT */
+
+.contact-form-wrapper,
+.contact-info,
+.terms-content,
+.terms-section {
+  background-color: rgba(18,16,12,.88) !important;
+  border-color: var(--ht-border) !important;
+}
+
+input,
+select,
+textarea {
+  background: #100f0c !important;
+  color: var(--ht-cream) !important;
+  border-color: rgba(214,179,106,.28) !important;
+  border-radius: 12px !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--ht-gold) !important;
+  box-shadow: 0 0 0 3px rgba(214,179,106,.1);
+}
+
+/* TERMS PAGE */
+
+.terms-hero h1 span,
+.terms-content h2 span {
+  color: var(--ht-gold) !important;
+}
+
+/* FOOTER */
+
+.site-footer {
+  background: #070706 !important;
+  border-top: 1px solid var(--ht-border) !important;
+}
+
+.site-footer a:hover {
+  color: var(--ht-gold) !important;
+}
+
+/* CUSTOM CURSOR LIGHT */
+
+#ht-cursor-glow {
+  position: fixed;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle,
+    rgba(214,179,106,.09),
+    transparent 70%
+  );
+  transform: translate(-50%,-50%);
+}
+
+/* PARTICLES */
+
+#ht-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .65;
+}
+
+/* SCROLL PROGRESS */
+
+#ht-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  z-index: 10001;
+  background: linear-gradient(
+    90deg,
+    #a77b35,
+    #fff0c0,
+    #d6b36a
+  );
+  box-shadow: 0 0 15px rgba(214,179,106,.7);
+}
+
+/* LAYER ORDER */
+
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* LINKS AND DETAILS */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ht-gold);
+  outline-offset: 5px;
+}
+
+details {
+  border-color: var(--ht-border) !important;
+}
+
+details summary {
+  cursor: pointer;
+}
+
+details[open] summary {
+  color: var(--ht-gold);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+  .home-hero {
+    min-height: 78vh;
+  }
+
+  .home-hero::before {
+    width: 290px;
+    height: 290px;
+    right: -110px;
+  }
+
+  .home-hero::after {
+    width: 190px;
+    height: 190px;
+    right: -40px;
+  }
+
+  #ht-cursor-glow {
+    display: none;
+  }
+
+  .primary-btn:hover,
+  .secondary-btn:hover {
+    transform: none;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  #ht-particles,
+  #ht-cursor-glow {
+    display: none !important;
+  }
+}
