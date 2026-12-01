@@ -1,6 +1,14 @@
 /* HASHORATECH — BUTTON-ONLY PREMIUM UPGRADE
-   All non-button page styling remains controlled by the original site CSS. */
-:where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"]) {
+   Intentionally targets buttons only. Original page styles/layout remain untouched. */
+.primary-btn,
+button.primary-btn,
+a.primary-btn,
+.contact-whatsapp-btn,
+button.contact-whatsapp-btn,
+.secondary-btn,
+button.secondary-btn,
+a.secondary-btn,
+button[type="submit"] {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -8,22 +16,37 @@
   transition: transform .28s cubic-bezier(.2,.8,.2,1),
               box-shadow .28s ease,
               border-color .28s ease,
-              background-color .28s ease,
-              filter .28s ease;
+              background-position .45s ease,
+              filter .28s ease !important;
   -webkit-tap-highlight-color: transparent;
 }
-:where(.primary-btn, .contact-whatsapp-btn, button[type="submit"]) {
-  background-image: linear-gradient(110deg,#f8e9bd 0%,#d6b36a 36%,#f9e6b0 62%,#bd9147 100%);
-  background-size: 200% 100%;
-  color: #17130b;
-  border: 1px solid rgba(255,239,199,.7);
-  box-shadow: 0 5px 18px rgba(176,132,54,.2), inset 0 1px 0 rgba(255,255,255,.55);
+.primary-btn,
+button.primary-btn,
+a.primary-btn,
+.contact-whatsapp-btn,
+button.contact-whatsapp-btn,
+button[type="submit"] {
+  background: linear-gradient(110deg,#f8e9bd 0%,#d6b36a 36%,#f9e6b0 62%,#bd9147 100%) !important;
+  background-size: 220% 100% !important;
+  color: #17130b !important;
+  border: 1px solid rgba(255,239,199,.78) !important;
+  box-shadow: 0 5px 18px rgba(176,132,54,.22), inset 0 1px 0 rgba(255,255,255,.55) !important;
 }
-:where(.secondary-btn) {
-  border: 1px solid rgba(214,179,106,.68);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+.secondary-btn,
+button.secondary-btn,
+a.secondary-btn {
+  border: 1px solid rgba(214,179,106,.72) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important;
 }
-:where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"])::after {
+.primary-btn::after,
+button.primary-btn::after,
+a.primary-btn::after,
+.contact-whatsapp-btn::after,
+button.contact-whatsapp-btn::after,
+.secondary-btn::after,
+button.secondary-btn::after,
+a.secondary-btn::after,
+button[type="submit"]::after {
   content: "";
   position: absolute;
   z-index: 0;
@@ -33,22 +56,53 @@
   width: 38%;
   pointer-events: none;
   transform: skewX(-22deg);
-  background: linear-gradient(90deg,transparent,rgba(255,255,255,.52),transparent);
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.58),transparent);
   transition: left .7s cubic-bezier(.2,.7,.2,1);
 }
-:where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"]):hover {
-  transform: translateY(-2px);
-  filter: brightness(1.06);
-  box-shadow: 0 9px 26px rgba(176,132,54,.28), inset 0 1px 0 rgba(255,255,255,.6);
+.primary-btn:hover,
+button.primary-btn:hover,
+a.primary-btn:hover,
+.contact-whatsapp-btn:hover,
+button.contact-whatsapp-btn:hover,
+.secondary-btn:hover,
+button.secondary-btn:hover,
+a.secondary-btn:hover,
+button[type="submit"]:hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.07) saturate(1.08);
+  background-position: 100% 50% !important;
+  box-shadow: 0 9px 28px rgba(176,132,54,.3), inset 0 1px 0 rgba(255,255,255,.62) !important;
 }
-:where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"]):hover::after {
-  left: 130%;
+.primary-btn:hover::after,
+button.primary-btn:hover::after,
+a.primary-btn:hover::after,
+.contact-whatsapp-btn:hover::after,
+button.contact-whatsapp-btn:hover::after,
+.secondary-btn:hover::after,
+button.secondary-btn:hover::after,
+a.secondary-btn:hover::after,
+button[type="submit"]:hover::after { left: 130%; }
+.primary-btn:active,
+button.primary-btn:active,
+a.primary-btn:active,
+.contact-whatsapp-btn:active,
+button.contact-whatsapp-btn:active,
+.secondary-btn:active,
+button.secondary-btn:active,
+a.secondary-btn:active,
+button[type="submit"]:active {
+  transform: translateY(1px) scale(.985) !important;
 }
-:where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"]):active {
-  transform: translateY(1px) scale(.985);
-}
-:where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"]):focus-visible {
-  outline: 2px solid #f5dfa5;
+.primary-btn:focus-visible,
+button.primary-btn:focus-visible,
+a.primary-btn:focus-visible,
+.contact-whatsapp-btn:focus-visible,
+button.contact-whatsapp-btn:focus-visible,
+.secondary-btn:focus-visible,
+button.secondary-btn:focus-visible,
+a.secondary-btn:focus-visible,
+button[type="submit"]:focus-visible {
+  outline: 2px solid #f5dfa5 !important;
   outline-offset: 4px;
 }
 .ht-button-ripple {
@@ -58,7 +112,7 @@
   height: 10px;
   border-radius: 50%;
   pointer-events: none;
-  background: rgba(255,255,255,.58);
+  background: rgba(255,255,255,.62);
   transform: translate(-50%,-50%) scale(0);
   animation: htButtonRipple .58s ease-out forwards;
 }
@@ -66,13 +120,14 @@
   to { transform: translate(-50%,-50%) scale(15); opacity: 0; }
 }
 @media (hover:none), (pointer:coarse) {
-  :where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"]):hover {
-    transform: none;
-  }
+  .primary-btn:hover,button.primary-btn:hover,a.primary-btn:hover,
+  .contact-whatsapp-btn:hover,button.contact-whatsapp-btn:hover,
+  .secondary-btn:hover,button.secondary-btn:hover,a.secondary-btn:hover,
+  button[type="submit"]:hover { transform: none !important; }
 }
 @media (prefers-reduced-motion:reduce) {
-  :where(.primary-btn, .secondary-btn, .contact-whatsapp-btn, button[type="submit"]) {
-    transition: none;
-  }
+  .primary-btn,button.primary-btn,a.primary-btn,.contact-whatsapp-btn,
+  button.contact-whatsapp-btn,.secondary-btn,button.secondary-btn,
+  a.secondary-btn,button[type="submit"] { transition: none !important; }
   .ht-button-ripple { display:none; }
 }
