@@ -1,4 +1,7 @@
+# HASHORATECH crawler access
 User-agent: *
 Allow: /
+Disallow: /api/
 
+# Public sitemap
 Sitemap: https://www.hashoratech.com/sitemap.xml
